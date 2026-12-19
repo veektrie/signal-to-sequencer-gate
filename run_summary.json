@@ -1,0 +1,43 @@
+{
+  "run_id": "run-3b6694ac7ca7",
+  "run_date": "2026-12-17",
+  "dummy_data_only": true,
+  "rows_in": 42,
+  "accepted": 13,
+  "rejected": 29,
+  "acceptance_rate": 0.31,
+  "tiers": {
+    "tier_1": 7,
+    "tier_2": 5,
+    "tier_3": 1
+  },
+  "accepted_signal_mix": {
+    "funding": 3,
+    "leadership_change": 2,
+    "intent_surge": 1,
+    "hiring_sales": 1,
+    "tech_change": 3,
+    "expansion": 2,
+    "product_launch": 1
+  },
+  "campaign_routes": {
+    "signal_tier1_multichannel": 7,
+    "signal_tier2_email": 5,
+    "signal_tier3_nurture": 1
+  },
+  "rejections_by_gate": {
+    "dedupe": 1,
+    "icp_size": 3,
+    "icp_industry": 1,
+    "suppression": 3,
+    "verification": 3,
+    "contactability": 3,
+    "signal": 7,
+    "seniority": 2,
+    "account_cap": 1,
+    "crm_status": 2,
+    "cooldown": 1,
+    "region": 1,
+    "opt_out": 1
+  }
+}

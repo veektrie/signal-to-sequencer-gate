@@ -1,45 +1,52 @@
-$ python3 gate.py
-Signal to sequencer gate, dummy data only. No real people, companies or sends.
+Signal to sequencer gate v2, dummy data only. No real people, companies or sends.
 
-Rows in: 16  Accepted: 5  Rejected: 11
+Run run-3b6694ac7ca7 on 2026-12-17  Rows in: 42  Accepted: 13  Rejected: 29
+Expired suppressions ignored: returnco.invalid
 
-Accepted, tier 1 first (sequencer_ready.csv):
-- jonas@samplepay.invalid  SamplePay Demo  tier_1  score 100  funding
-- maya@exampleco.invalid  ExampleCo Demo  tier_1  score 95  hiring_sdr
-- ruth@midpay.invalid  MidPay Demo  tier_1  score 90  leadership_change
-- sam@growpay.invalid  GrowPay Demo  tier_2  score 65  expansion
-- ivy@wideco.invalid  WideCo Demo  tier_3  score 50  technographic
+Accepted, priority order (sequencer_ready.csv):
+- jonas@samplepay.invalid  SamplePay Demo  tier_1  priority 94.9 (fit 55 + signal 39.9)  funding  -> signal_tier1_multichannel
+- xan@corroborate.invalid  Corroborate Demo  tier_1  priority 88.7 (fit 55 + signal 33.7)  funding  -> signal_tier1_multichannel
+- maya@exampleco.invalid  ExampleCo Demo  tier_1  priority 88.2 (fit 53 + signal 35.2)  funding  -> signal_tier1_multichannel
+- abby@returnco.invalid  ReturnCo Demo  tier_1  priority 87.3 (fit 55 + signal 32.3)  leadership_change  -> signal_tier1_multichannel
+- ruth@midpay.invalid  MidPay Demo  tier_1  priority 84.6 (fit 52 + signal 32.6)  leadership_change  -> signal_tier1_multichannel
+- tara@intentco.invalid  IntentCo Demo  tier_1  priority 81.4 (fit 55 + signal 26.4)  intent_surge  -> signal_tier1_multichannel
+- yara@samplepay.invalid  SamplePay Demo  tier_1  priority 79.6 (fit 53 + signal 26.6)  hiring_sales  -> signal_tier1_multichannel
+- vera@stackco.invalid  StackCo Demo  tier_2  priority 71.5 (fit 53 + signal 18.5)  tech_change  -> signal_tier2_email
+- wren@apacpay.invalid  ApacPay Demo  tier_2  priority 70.7 (fit 53 + signal 17.7)  expansion  -> signal_tier2_email
+- umar@launchpay.invalid  LaunchPay Demo  tier_2  priority 69 (fit 51 + signal 18)  product_launch  -> signal_tier2_email
+- sam@growpay.invalid  GrowPay Demo  tier_2  priority 66.5 (fit 47 + signal 19.5)  expansion  -> signal_tier2_email
+- ivy@wideco.invalid  WideCo Demo  tier_2  priority 56.4 (fit 42 + signal 14.4)  tech_change  -> signal_tier2_email
+- rae@slowco.invalid  SlowCo Demo  tier_3  priority 44.5 (fit 40 + signal 4.5)  tech_change  -> signal_tier3_nurture
 
-Rejected, every row with a reason (rejected.csv):
+Rejected, every row with a reason (rejected.csv, full trace in audit_log.csv):
+- S01 ExampleCo Demo: duplicate email, kept higher-priority row S06 (priority 88.2 over 79)
 - S03 BigCorp Demo: above ICP size ceiling: 5200 employees, enterprise motion
 - S04 TinyCo Demo: below ICP size floor: 6 employees
 - S05 RetailCo Demo: outside ICP industry: Retail
-- S06 ExampleCo Demo: duplicate email, first row kept
 - S07 ExistingCo Demo: suppressed domain: existing customer
-- S08 OptOutCo Demo: suppressed domain: opted out
+- S08 OptOutCo Demo: suppressed email: contact opted out
 - S09 RiskyCo Demo: email not verified: status is risky
 - S10 GuessCo Demo: email not verified: status is unverified
 - S11 NoEmail Demo: missing email
-- S12 OldSignal Demo: signal stale: 138 days old, limit is 45
+- S12 OldSignal Demo: signal stale: hiring_sales is 80 days old, limit is 60
 - S13 JuniorCo Demo: title below decision-maker bar: Sales Representative
+- S23 SamplePay Demo: account contact cap: 2 contacts already accepted for samplepay.invalid
+- S25 CustomerCo Demo: CRM status blocks cold outbound: customer
+- S26 PipelineCo Demo: CRM status blocks cold outbound: open_opportunity
+- S27 RecentCo Demo: sequenced 21 days ago, cooldown is 90
+- S28 RoleCo Demo: role-based inbox, not a person: info@roleco.invalid
+- S29 MismatchCo Demo: email domain otherdomain.invalid does not match company domain mismatchco.invalid
+- S30 CatchAll Demo: email not verified: status is catch_all
+- S31 FarCo Demo: region not in supported motion: Oceania
+- S32 ManagerCo Demo: title below decision-maker bar: Sales Development Manager
+- S33 StaleIntent Demo: signal stale: intent_surge is 46 days old, limit is 30
+- S34 FutureCo Demo: signal date in the future: 2026-12-25
+- S35 UnknownCo Demo: unknown signal type: website_visit
+- S36 NoDetail Demo: missing signal evidence detail, hook would be generic
+- S37 RumourCo Demo: signal confidence too low to personalise on: 0.35
+- S38 WeakIntent Demo: intent score 42 below surge threshold 70
+- S39 BadCount Demo: employee count missing or not a number, fail closed
+- S40 Competitor Demo: suppressed company: direct competitor
+- S42 OptedOut Demo: contact opted out
 
-$ python3 -m unittest discover -v
-test_above_size_ceiling_rejected (test_gate.GateTests.test_above_size_ceiling_rejected) ... ok
-test_bad_employee_count_fails_closed (test_gate.GateTests.test_bad_employee_count_fails_closed) ... ok
-test_below_size_floor_rejected (test_gate.GateTests.test_below_size_floor_rejected) ... ok
-test_duplicate_email_second_row_rejected (test_gate.GateTests.test_duplicate_email_second_row_rejected) ... ok
-test_every_rejected_row_has_reason_and_output_sorted (test_gate.GateTests.test_every_rejected_row_has_reason_and_output_sorted) ... ok
-test_fit_row_accepted_tier_1 (test_gate.GateTests.test_fit_row_accepted_tier_1) ... ok
-test_junior_title_rejected (test_gate.GateTests.test_junior_title_rejected) ... ok
-test_missing_email_rejected (test_gate.GateTests.test_missing_email_rejected) ... ok
-test_optout_suppressed (test_gate.GateTests.test_optout_suppressed) ... ok
-test_outside_icp_industry_rejected (test_gate.GateTests.test_outside_icp_industry_rejected) ... ok
-test_risky_email_never_reaches_sequencer (test_gate.GateTests.test_risky_email_never_reaches_sequencer) ... ok
-test_stale_signal_rejected (test_gate.GateTests.test_stale_signal_rejected) ... ok
-test_suppression_beats_strong_signal (test_gate.GateTests.test_suppression_beats_strong_signal) ... ok
-test_unverified_pattern_guess_rejected (test_gate.GateTests.test_unverified_pattern_guess_rejected) ... ok
-
-----------------------------------------------------------------------
-Ran 14 tests in 0.001s
-
-OK
+Summary: {"run_id": "run-3b6694ac7ca7", "run_date": "2026-12-17", "dummy_data_only": true, "rows_in": 42, "accepted": 13, "rejected": 29, "acceptance_rate": 0.31, "tiers": {"tier_1": 7, "tier_2": 5, "tier_3": 1}, "accepted_signal_mix": {"funding": 3, "leadership_change": 2, "intent_surge": 1, "hiring_sales": 1, "tech_change": 3, "expansion": 2, "product_launch": 1}, "campaign_routes": {"signal_tier1_multichannel": 7, "signal_tier2_email": 5, "signal_tier3_nurture": 1}, "rejections_by_gate": {"dedupe": 1, "icp_size": 3, "icp_industry": 1, "suppression": 3, "verification": 3, "contactability": 3, "signal": 7, "seniority": 2, "account_cap": 1, "crm_status": 2, "cooldown": 1, "region": 1, "opt_out": 1}}

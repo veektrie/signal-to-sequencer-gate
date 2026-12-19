@@ -1,17 +1,43 @@
-row_id,first_name,last_name,email,company,domain,title,industry,employee_count,region,signal_type,signal_date,email_status
-S01,Maya,Demo,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,Head of Growth,SaaS,120,EMEA,hiring_sdr,2026-12-10,verified
-S02,Jonas,Demo,jonas@samplepay.invalid,SamplePay Demo,samplepay.invalid,VP Sales,Fintech,340,AMER,funding,2026-12-08,verified
-S03,Priya,Demo,priya@bigcorp.invalid,BigCorp Demo,bigcorp.invalid,Chief Revenue Officer,SaaS,5200,AMER,leadership_change,2026-12-09,verified
-S04,Tom,Demo,tom@tinyco.invalid,TinyCo Demo,tinyco.invalid,Founder,SaaS,6,EMEA,hiring_sdr,2026-12-11,verified
-S05,Ana,Demo,ana@retailco.invalid,RetailCo Demo,retailco.invalid,Marketing Manager,Retail,210,EMEA,expansion,2026-12-07,verified
-S06,Maya,Demo,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,Head of Growth,SaaS,120,EMEA,funding,2026-12-12,verified
-S07,Leo,Demo,leo@existingco.invalid,ExistingCo Demo,existingco.invalid,Head of Sales,SaaS,180,EMEA,hiring_sdr,2026-12-10,verified
-S08,Sara,Demo,sara@optoutco.invalid,OptOutCo Demo,optoutco.invalid,VP Growth,SaaS,95,AMER,technographic,2026-12-06,verified
-S09,Ben,Demo,ben@riskyco.invalid,RiskyCo Demo,riskyco.invalid,Sales Director,Fintech,260,EMEA,hiring_sdr,2026-12-10,risky
-S10,Kim,Demo,kim@guessco.invalid,GuessCo Demo,guessco.invalid,Head of Marketing,SaaS,75,EMEA,expansion,2026-12-05,unverified
-S11,Omar,Demo,,NoEmail Demo,noemail.invalid,VP Sales,SaaS,150,AMER,funding,2026-12-09,verified
-S12,Nina,Demo,nina@oldsignal.invalid,OldSignal Demo,oldsignal.invalid,Head of Growth,SaaS,130,EMEA,hiring_sdr,2026-08-01,verified
-S13,Alex,Demo,alex@juniorco.invalid,JuniorCo Demo,juniorco.invalid,Sales Representative,SaaS,200,EMEA,hiring_sdr,2026-12-10,verified
-S14,Ruth,Demo,ruth@midpay.invalid,MidPay Demo,midpay.invalid,Director of Revenue,Fintech,480,AMER,leadership_change,2026-12-11,verified
-S15,Ivy,Demo,ivy@wideco.invalid,WideCo Demo,wideco.invalid,Director of Sales,SaaS,1500,AMER,technographic,2026-12-04,verified
-S16,Sam,Demo,sam@growpay.invalid,GrowPay Demo,growpay.invalid,Director of Growth,Fintech,900,EMEA,expansion,2026-12-03,verified
+row_id,first_name,last_name,email,company,domain,title,industry,employee_count,region,signal_type,signal_date,signal_detail,signal_confidence,secondary_signals,intent_score,email_status,crm_status,opt_out,last_sequenced_days_ago
+S01,Maya,Demo,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,Head of Growth,SaaS,120,EMEA,hiring_sales,2026-12-10,four open SDR roles on the careers page,0.9,,,verified,prospect,false,
+S02,Jonas,Demo,jonas@samplepay.invalid,SamplePay Demo,samplepay.invalid,VP Sales,Fintech,340,AMER,funding,2026-12-08,Series B announcement for the payments platform,0.95,hiring_sales:2026-12-12:0.9,,verified,prospect,false,
+S03,Priya,Demo,priya@bigcorp.invalid,BigCorp Demo,bigcorp.invalid,Chief Revenue Officer,SaaS,5200,AMER,leadership_change,2026-12-09,new CRO appointment,0.9,,,verified,prospect,false,
+S04,Tom,Demo,tom@tinyco.invalid,TinyCo Demo,tinyco.invalid,Founder,SaaS,6,EMEA,hiring_sales,2026-12-11,first SDR job post,0.85,,,verified,prospect,false,
+S05,Ana,Demo,ana@retailco.invalid,RetailCo Demo,retailco.invalid,Director of Marketing,Retail,210,EMEA,expansion,2026-12-07,new store region launch,0.9,,,verified,prospect,false,
+S06,Maya,Demo,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,Head of Growth,SaaS,120,EMEA,funding,2026-12-12,Series A announcement and a new growth budget,0.95,,,verified,prospect,false,
+S07,Leo,Demo,leo@existingco.invalid,ExistingCo Demo,existingco.invalid,Head of Sales,SaaS,180,EMEA,hiring_sales,2026-12-10,three AE roles,0.9,,,verified,prospect,false,
+S08,Sara,Demo,sara@optoutco.invalid,OptOutCo Demo,optoutco.invalid,VP Growth,SaaS,95,AMER,tech_change,2026-12-06,new CRM rollout,0.9,,,verified,prospect,false,
+S09,Ben,Demo,ben@riskyco.invalid,RiskyCo Demo,riskyco.invalid,Sales Director,Fintech,260,EMEA,hiring_sales,2026-12-10,two SDR roles,0.9,,,risky,prospect,false,
+S10,Kim,Demo,kim@guessco.invalid,GuessCo Demo,guessco.invalid,Head of Marketing,SaaS,75,EMEA,expansion,2026-12-05,new market entry,0.85,,,unverified,prospect,false,
+S11,Omar,Demo,,NoEmail Demo,noemail.invalid,VP Sales,SaaS,150,AMER,funding,2026-12-09,seed extension,0.9,,,verified,prospect,false,
+S12,Nina,Demo,nina@oldsignal.invalid,OldSignal Demo,oldsignal.invalid,Head of Growth,SaaS,130,EMEA,hiring_sales,2026-09-28,SDR hiring round,0.9,,,verified,prospect,false,
+S13,Alex,Demo,alex@juniorco.invalid,JuniorCo Demo,juniorco.invalid,Sales Representative,SaaS,200,EMEA,hiring_sales,2026-12-10,SDR team expansion,0.9,,,verified,prospect,false,
+S14,Ruth,Demo,ruth@midpay.invalid,MidPay Demo,midpay.invalid,Director of Revenue,Fintech,480,AMER,leadership_change,2026-12-11,new VP Revenue joining from a payments scale-up,0.92,,,verified,prospect,false,
+S15,Ivy,Demo,ivy@wideco.invalid,WideCo Demo,wideco.invalid,Director of Sales,SaaS,1500,AMER,tech_change,2026-12-04,migration from a legacy CRM to HubSpot,0.8,,,verified,prospect,false,
+S16,Sam,Demo,sam@growpay.invalid,GrowPay Demo,growpay.invalid,Director of Growth,Fintech,900,EMEA,expansion,2026-12-03,launch into two new European markets,0.88,,,verified,prospect,false,
+S17,Tara,Demo,tara@intentco.invalid,IntentCo Demo,intentco.invalid,VP Marketing,SaaS,220,AMER,intent_surge,2026-12-14,sustained research activity on outbound tooling topics,0.85,,86,verified,prospect,false,
+S18,Umar,Demo,umar@launchpay.invalid,LaunchPay Demo,launchpay.invalid,Head of Revenue,Payments,160,EMEA,product_launch,2026-12-09,new cross-border payout product launch,0.9,,,verified,prospect,false,
+S19,Vera,Demo,vera@stackco.invalid,StackCo Demo,stackco.invalid,Head of RevOps,SaaS,300,EMEA,tech_change,2026-11-20,adoption of a new enrichment and sequencing stack,0.85,hiring_sales:2026-12-08:0.9,,verified,prospect,false,
+S20,Wren,Demo,wren@apacpay.invalid,ApacPay Demo,apacpay.invalid,VP Growth,Fintech,51-200,APAC,expansion,2026-12-01,regional expansion into Southeast Asia,0.82,,,verified,prospect,false,
+S21,Xan,Demo,xan@corroborate.invalid,Corroborate Demo,corroborate.invalid,Chief Revenue Officer,SaaS,420,AMER,funding,2026-11-25,growth round announcement,0.9,hiring_sales:2026-12-10:0.95;leadership_change:2026-12-05:0.9,,verified,prospect,false,
+S22,Yara,Demo,yara@samplepay.invalid,SamplePay Demo,samplepay.invalid,Head of Marketing,Fintech,340,AMER,hiring_sales,2026-12-11,five SDR and two AE roles,0.9,,,verified,prospect,false,
+S23,Zed,Demo,zed@samplepay.invalid,SamplePay Demo,samplepay.invalid,Director of Sales,Fintech,340,AMER,expansion,2026-12-10,new enterprise segment launch,0.9,,,verified,prospect,false,
+S24,Abby,Demo,abby@returnco.invalid,ReturnCo Demo,returnco.invalid,VP Sales,SaaS,180,EMEA,leadership_change,2026-12-12,new Head of Sales appointment,0.9,,,verified,prospect,false,
+S25,Bola,Demo,bola@customerco.invalid,CustomerCo Demo,customerco.invalid,VP Growth,SaaS,250,EMEA,funding,2026-12-12,Series A announcement,0.95,,,verified,customer,false,
+S26,Cory,Demo,cory@pipelineco.invalid,PipelineCo Demo,pipelineco.invalid,Head of Sales,Fintech,190,AMER,hiring_sales,2026-12-12,three SDR roles,0.9,,,verified,open_opportunity,false,
+S27,Dana,Demo,dana@recentco.invalid,RecentCo Demo,recentco.invalid,VP Sales,SaaS,210,EMEA,funding,2026-12-13,seed round announcement,0.9,,,verified,prospect,false,21
+S28,Eli,Demo,info@roleco.invalid,RoleCo Demo,roleco.invalid,VP Sales,SaaS,140,AMER,expansion,2026-12-10,new segment launch,0.9,,,verified,prospect,false,
+S29,Faye,Demo,faye@otherdomain.invalid,MismatchCo Demo,mismatchco.invalid,Head of Growth,SaaS,140,EMEA,hiring_sales,2026-12-10,two SDR roles,0.9,,,verified,prospect,false,
+S30,Gus,Demo,gus@catchall.invalid,CatchAll Demo,catchall.invalid,VP Marketing,Fintech,320,AMER,funding,2026-12-10,Series B announcement,0.9,,,catch_all,prospect,false,
+S31,Hana,Demo,hana@farco.invalid,FarCo Demo,farco.invalid,VP Sales,SaaS,200,Oceania,expansion,2026-12-10,new regional office,0.9,,,verified,prospect,false,
+S32,Ike,Demo,ike@managerco.invalid,ManagerCo Demo,managerco.invalid,Sales Development Manager,SaaS,260,EMEA,hiring_sales,2026-12-10,SDR team hiring,0.9,,,verified,prospect,false,
+S33,Jade,Demo,jade@staleintent.invalid,StaleIntent Demo,staleintent.invalid,VP Growth,SaaS,230,AMER,intent_surge,2026-11-01,research activity on sequencing tools,0.85,,91,verified,prospect,false,
+S34,Kofi,Demo,kofi@futureco.invalid,FutureCo Demo,futureco.invalid,Head of Sales,Fintech,170,EMEA,funding,2026-12-25,announced future funding,0.9,,,verified,prospect,false,
+S35,Lena,Demo,lena@unknownco.invalid,UnknownCo Demo,unknownco.invalid,VP Sales,SaaS,170,AMER,website_visit,2026-12-12,pricing page visit,0.9,,,verified,prospect,false,
+S36,Milo,Demo,milo@nodetail.invalid,NoDetail Demo,nodetail.invalid,Head of Growth,SaaS,170,EMEA,funding,2026-12-12,,0.9,,,verified,prospect,false,
+S37,Nora,Demo,nora@rumourco.invalid,RumourCo Demo,rumourco.invalid,VP Sales,Fintech,280,AMER,funding,2026-12-12,unconfirmed funding rumour,0.35,,,verified,prospect,false,
+S38,Owen,Demo,owen@weakintent.invalid,WeakIntent Demo,weakintent.invalid,Head of Marketing,SaaS,240,EMEA,intent_surge,2026-12-15,light research activity,0.8,,42,verified,prospect,false,
+S39,Pia,Demo,pia@badcount.invalid,BadCount Demo,badcount.invalid,VP Growth,SaaS,,EMEA,hiring_sales,2026-12-10,SDR roles,0.9,,,verified,prospect,false,
+S40,Quinn,Demo,quinn@competitor.invalid,Competitor Demo,competitor.invalid,VP Sales,SaaS,300,AMER,product_launch,2026-12-11,competing product launch,0.9,,,verified,prospect,false,
+S41,Rae,Demo,rae@slowco.invalid,SlowCo Demo,slowco.invalid,Director of Sales,SaaS,1800,APAC,tech_change,2026-10-08,CRM migration completed last quarter,0.6,,,verified,prospect,false,
+S42,Sol,Demo,sol@optedout.invalid,OptedOut Demo,optedout.invalid,VP Sales,SaaS,220,EMEA,funding,2026-12-12,Series A announcement,0.95,,,verified,prospect,true,
