@@ -1,0 +1,6 @@
+email,first_name,last_name,company_name,title,tier,fit_score,signal_type,signal_date,custom_first_line_hook
+jonas@samplepay.invalid,Jonas,Demo,SamplePay Demo,VP Sales,tier_1,100,funding,2026-12-08,Saw SamplePay Demo signal: funding on 2026-12-08.
+maya@exampleco.invalid,Maya,Demo,ExampleCo Demo,Head of Growth,tier_1,95,hiring_sdr,2026-12-10,Saw ExampleCo Demo signal: hiring sdr on 2026-12-10.
+ruth@midpay.invalid,Ruth,Demo,MidPay Demo,Director of Revenue,tier_1,90,leadership_change,2026-12-11,Saw MidPay Demo signal: leadership change on 2026-12-11.
+sam@growpay.invalid,Sam,Demo,GrowPay Demo,Director of Growth,tier_2,65,expansion,2026-12-03,Saw GrowPay Demo signal: expansion on 2026-12-03.
+ivy@wideco.invalid,Ivy,Demo,WideCo Demo,Director of Sales,tier_3,50,technographic,2026-12-04,Saw WideCo Demo signal: technographic on 2026-12-04.

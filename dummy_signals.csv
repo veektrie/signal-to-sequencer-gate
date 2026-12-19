@@ -1,0 +1,17 @@
+row_id,first_name,last_name,email,company,domain,title,industry,employee_count,region,signal_type,signal_date,email_status
+S01,Maya,Demo,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,Head of Growth,SaaS,120,EMEA,hiring_sdr,2026-12-10,verified
+S02,Jonas,Demo,jonas@samplepay.invalid,SamplePay Demo,samplepay.invalid,VP Sales,Fintech,340,AMER,funding,2026-12-08,verified
+S03,Priya,Demo,priya@bigcorp.invalid,BigCorp Demo,bigcorp.invalid,Chief Revenue Officer,SaaS,5200,AMER,leadership_change,2026-12-09,verified
+S04,Tom,Demo,tom@tinyco.invalid,TinyCo Demo,tinyco.invalid,Founder,SaaS,6,EMEA,hiring_sdr,2026-12-11,verified
+S05,Ana,Demo,ana@retailco.invalid,RetailCo Demo,retailco.invalid,Marketing Manager,Retail,210,EMEA,expansion,2026-12-07,verified
+S06,Maya,Demo,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,Head of Growth,SaaS,120,EMEA,funding,2026-12-12,verified
+S07,Leo,Demo,leo@existingco.invalid,ExistingCo Demo,existingco.invalid,Head of Sales,SaaS,180,EMEA,hiring_sdr,2026-12-10,verified
+S08,Sara,Demo,sara@optoutco.invalid,OptOutCo Demo,optoutco.invalid,VP Growth,SaaS,95,AMER,technographic,2026-12-06,verified
+S09,Ben,Demo,ben@riskyco.invalid,RiskyCo Demo,riskyco.invalid,Sales Director,Fintech,260,EMEA,hiring_sdr,2026-12-10,risky
+S10,Kim,Demo,kim@guessco.invalid,GuessCo Demo,guessco.invalid,Head of Marketing,SaaS,75,EMEA,expansion,2026-12-05,unverified
+S11,Omar,Demo,,NoEmail Demo,noemail.invalid,VP Sales,SaaS,150,AMER,funding,2026-12-09,verified
+S12,Nina,Demo,nina@oldsignal.invalid,OldSignal Demo,oldsignal.invalid,Head of Growth,SaaS,130,EMEA,hiring_sdr,2026-08-01,verified
+S13,Alex,Demo,alex@juniorco.invalid,JuniorCo Demo,juniorco.invalid,Sales Representative,SaaS,200,EMEA,hiring_sdr,2026-12-10,verified
+S14,Ruth,Demo,ruth@midpay.invalid,MidPay Demo,midpay.invalid,Director of Revenue,Fintech,480,AMER,leadership_change,2026-12-11,verified
+S15,Ivy,Demo,ivy@wideco.invalid,WideCo Demo,wideco.invalid,Director of Sales,SaaS,1500,AMER,technographic,2026-12-04,verified
+S16,Sam,Demo,sam@growpay.invalid,GrowPay Demo,growpay.invalid,Director of Growth,Fintech,900,EMEA,expansion,2026-12-03,verified

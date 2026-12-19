@@ -1,0 +1,12 @@
+row_id,email,company,domain,reject_reason
+S03,priya@bigcorp.invalid,BigCorp Demo,bigcorp.invalid,"above ICP size ceiling: 5200 employees, enterprise motion"
+S04,tom@tinyco.invalid,TinyCo Demo,tinyco.invalid,below ICP size floor: 6 employees
+S05,ana@retailco.invalid,RetailCo Demo,retailco.invalid,outside ICP industry: Retail
+S06,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,"duplicate email, first row kept"
+S07,leo@existingco.invalid,ExistingCo Demo,existingco.invalid,suppressed domain: existing customer
+S08,sara@optoutco.invalid,OptOutCo Demo,optoutco.invalid,suppressed domain: opted out
+S09,ben@riskyco.invalid,RiskyCo Demo,riskyco.invalid,email not verified: status is risky
+S10,kim@guessco.invalid,GuessCo Demo,guessco.invalid,email not verified: status is unverified
+S11,,NoEmail Demo,noemail.invalid,missing email
+S12,nina@oldsignal.invalid,OldSignal Demo,oldsignal.invalid,"signal stale: 138 days old, limit is 45"
+S13,alex@juniorco.invalid,JuniorCo Demo,juniorco.invalid,title below decision-maker bar: Sales Representative
