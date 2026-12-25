@@ -189,7 +189,7 @@ python3 gate.py --allow-catch-all   # explicit risk decision, off by default
 python3 -m unittest discover -v  # 60 tests
 ```
 
-Python 3 standard library only, no dependencies. Outputs are committed so the worked example and the commercial report can be read without running anything. CI runs the tests on Python 3.11 and 3.12 and checks dataset determinism.
+Python 3 standard library only, no dependencies. Outputs are committed so the worked example and the commercial report can be read without running anything, and dataset determinism is covered by the test suite.
 
 Tests cover the gates end to end, plus the failure modes a reviewer should probe: blank-domain and subdomain suppression bypass, opt-out, CRM and cooldown blocks leaking across duplicate rows, enums failing open, unknown suppression scopes, opt-out suppression expiring, title substring traps, fake corroboration, shadow evaluation, input-order invariance, every row getting exactly one decision, adding suppression never increasing acceptances, schema quarantine, config validation, spreadsheet formula injection, dataset determinism, and the commercial model's capacity and expiry arithmetic.
 
