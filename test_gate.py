@@ -2,7 +2,8 @@ import unittest
 from datetime import date
 
 from gate import (GateConfig, audit_records, classify_title, gate, load_csv,
-                  load_suppression, parse_employee_count, summarise, HERE)
+                  load_suppression, parse_employee_count, summarise,
+                  tier_for, to_csv, validate_schema, HERE)
 from signals import decay_multiplier, parse_secondary_signals, score_signal
 
 SUPPRESSION = {"existingco.invalid": "existing customer"}
@@ -261,6 +262,162 @@ class GateTests(unittest.TestCase):
         config = GateConfig(run_date=date(2027, 3, 1), max_contacts_per_domain=1)
         # By Feb the December hiring signal is stale.
         self.assertIn("signal stale", reason([row()], SUPPRESSION, config))
+
+
+class HardeningTests(unittest.TestCase):
+    """Regression tests for failure modes a reviewer should probe: blocks
+    that leak across rows, enums that fail open, title substring traps."""
+
+    def test_blank_domain_cannot_bypass_domain_suppression(self):
+        rows = [row(domain="", email="a@existingco.invalid")]
+        self.assertIn("suppressed domain", reason(rows))
+
+    def test_subdomain_cannot_bypass_domain_suppression(self):
+        rows = [row(domain="mail.existingco.invalid",
+                    email="a@mail.existingco.invalid")]
+        self.assertIn("suppressed domain", reason(rows))
+
+    def test_opt_out_carries_across_duplicate_rows(self):
+        rows = [row(row_id="T01", opt_out="true"),
+                row(row_id="T02", opt_out="false",
+                    signal_type="funding", signal_detail="Series A")]
+        accepted, rejected, _ = gate(rows, SUPPRESSION)
+        self.assertEqual(accepted, [])
+        self.assertTrue(any("duplicate row T01" in r["reject_reason"]
+                            for r in rejected))
+
+    def test_customer_flag_blocks_sibling_contacts(self):
+        rows = [row(row_id="T01", crm_status="customer"),
+                row(row_id="T02", email="b@exampleco.invalid")]
+        accepted, rejected, _ = gate(rows, SUPPRESSION)
+        self.assertEqual(accepted, [])
+        self.assertTrue(any("sibling row T01" in r["reject_reason"]
+                            for r in rejected))
+
+    def test_cooldown_carries_across_duplicate_rows(self):
+        rows = [row(row_id="T01", last_sequenced_days_ago="10"),
+                row(row_id="T02", last_sequenced_days_ago="")]
+        accepted, _, _ = gate(rows, SUPPRESSION)
+        self.assertEqual(accepted, [])
+
+    def test_enums_fail_closed_and_normalise(self):
+        self.assertIn("unknown CRM status",
+                      reason([row(crm_status="strategic_account")]))
+        self.assertIn("open_opportunity",
+                      reason([row(crm_status="Open Opportunity")]))
+        self.assertIn("unknown opt-out", reason([row(opt_out="maybe")]))
+        self.assertIn("opted out", reason([row(opt_out="unsubscribed")]))
+        self.assertIn("unknown email status",
+                      reason([row(email_status="probably_fine")]))
+
+    def test_unknown_suppression_scope_raises(self):
+        supp = [{"scope": "account", "value": "exampleco.invalid",
+                 "reason": "customer", "expires_on": ""}]
+        with self.assertRaises(ValueError):
+            load_suppression(supp, date(2026, 12, 17))
+
+    def test_opt_out_suppression_never_expires(self):
+        supp = [{"scope": "email", "value": "test@exampleco.invalid",
+                 "reason": "contact opted out", "expires_on": "2026-11-17"}]
+        self.assertIn("suppressed email", reason([row()], supp))
+
+    def test_title_substring_traps(self):
+        self.assertEqual(classify_title("Director, International Sales")[1],
+                         "director")
+        self.assertEqual(classify_title("SVP International Sales")[1], "vp")
+        self.assertEqual(classify_title("Director of Partnerships")[1],
+                         "director")
+        self.assertEqual(classify_title("Assistant to the VP Sales"), (0, ""))
+        self.assertEqual(classify_title("HR Director"), (0, ""))
+        self.assertEqual(classify_title("Head of People"), (0, ""))
+
+    def test_tier2_needs_a_live_signal_not_just_fit(self):
+        self.assertEqual(tier_for(55, 2), "tier_3")
+        self.assertEqual(tier_for(55, 8), "tier_2")
+        self.assertEqual(tier_for(90, 10), "tier_2")
+
+    def test_secondary_copy_of_primary_earns_no_bonus(self):
+        accepted, _, _ = gate([row(
+            secondary_signals="hiring_sales:2026-12-15:0.95")], SUPPRESSION)
+        self.assertNotIn("secondary bonus", accepted[0]["score_breakdown"])
+
+    def test_low_confidence_secondary_earns_no_bonus(self):
+        accepted, _, _ = gate([row(
+            secondary_signals="funding:2026-12-15:0.30")], SUPPRESSION)
+        self.assertNotIn("secondary bonus", accepted[0]["score_breakdown"])
+
+    def test_shadow_evaluation_records_all_failures(self):
+        _, rejected, decisions = gate(
+            [row(email_status="risky", industry="Retail",
+                 title="Sales Representative")], SUPPRESSION)
+        failed = {g for g, _ in decisions[0].all_failures}
+        self.assertTrue({"verification", "icp_industry", "seniority"} <= failed)
+        self.assertIn("verification", rejected[0]["all_failed_gates"])
+
+    def test_input_order_does_not_change_outcome(self):
+        rows = [row(row_id=f"T0{i}", email=f"p{i}@exampleco.invalid",
+                    signal_date=f"2026-12-1{i}") for i in range(1, 5)]
+        forward, _, _ = gate(rows, SUPPRESSION)
+        backward, _, _ = gate(list(reversed(rows)), SUPPRESSION)
+        self.assertEqual([r["email"] for r in forward],
+                         [r["email"] for r in backward])
+
+    def test_every_row_gets_exactly_one_decision(self):
+        rows = load_csv(HERE / "dummy_signals.csv")
+        supp = load_csv(HERE / "dummy_suppression.csv")
+        accepted, rejected, decisions = gate(rows, supp)
+        self.assertEqual(len(decisions), len(rows))
+        self.assertEqual(len(accepted) + len(rejected), len(rows))
+
+    def test_adding_suppression_never_increases_acceptances(self):
+        rows = load_csv(HERE / "dummy_signals.csv")
+        base, _, _ = gate(rows, {})
+        more, _, _ = gate(rows, {"exampleco.invalid": "customer"})
+        self.assertLessEqual(len(more), len(base))
+        self.assertFalse(any(r["domain"] == "exampleco.invalid"
+                             for r in more))
+
+    def test_schema_validation_and_duplicate_row_id_quarantine(self):
+        missing, duplicates, _ = validate_schema([{"row_id": "T01"}])
+        self.assertIn("email", missing)
+        rows = [row(row_id="T01"), row(row_id="T01",
+                                       email="b@exampleco.invalid")]
+        _, duplicates, _ = validate_schema(rows)
+        self.assertEqual(duplicates, ["T01"])
+        accepted, rejected, _ = gate(rows, SUPPRESSION)
+        self.assertEqual(len(accepted), 1)
+        self.assertIn("duplicate row_id", rejected[0]["reject_reason"])
+
+    def test_config_validation_rejects_impossible_values(self):
+        with self.assertRaises(ValueError):
+            GateConfig(confidence_floor=1.5)
+        with self.assertRaises(ValueError):
+            GateConfig(max_contacts_per_domain=0)
+        with self.assertRaises(ValueError):
+            GateConfig(tier2_priority=90, tier1_priority=75)
+
+    def test_account_cap_actually_caps(self):
+        rows = [row(row_id=f"T0{i}", email=f"p{i}@exampleco.invalid")
+                for i in range(1, 4)]
+        accepted, _, _ = gate(rows, SUPPRESSION,
+                              GateConfig(max_contacts_per_domain=1))
+        self.assertEqual(len(accepted), 1)
+
+    def test_csv_export_neutralises_formula_injection(self):
+        out = to_csv([{"email": "=cmd|' /C calc'!A0"}], ["email"])
+        self.assertIn("'=cmd", out)
+
+    def test_tier3_exports_no_personalised_hook(self):
+        weak = row(title="Director of Sales", employee_count="1800",
+                   region="APAC", signal_type="tech_change",
+                   signal_date="2026-10-08",
+                   signal_detail="CRM migration last quarter",
+                   signal_confidence="0.6")
+        accepted, _, _ = gate([weak], SUPPRESSION)
+        self.assertEqual(accepted[0]["tier"], "tier_3")
+        self.assertEqual(accepted[0]["custom_first_line_hook"], "")
+        self.assertEqual(accepted[0]["data_label"],
+                         "synthetic_illustrative_not_client_results")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,387 @@
+{
+  "data_label": "synthetic_illustrative_not_client_results",
+  "label": "Synthetic data. Costs, capacities and distributions are illustrative inputs chosen by the author. Outputs show how the decision logic behaves. They are not client results, benchmarks or forecasts.",
+  "run_id": "run-91d3441a5595",
+  "summary": {
+    "run_id": "run-91d3441a5595",
+    "run_date": "2026-12-17",
+    "gate_version": "3.0.0",
+    "dummy_data_only": true,
+    "data_label": "synthetic_illustrative_not_client_results",
+    "config": {
+      "run_date": "2026-12-17",
+      "max_contacts_per_domain": 2,
+      "cooldown_days": 90,
+      "confidence_floor": 0.5,
+      "intent_threshold": 70,
+      "tier1_priority": 75.0,
+      "tier1_signal_min": 18.0,
+      "tier2_priority": 55.0,
+      "tier2_signal_min": 8.0,
+      "allow_catch_all": false
+    },
+    "rows_in": 2400,
+    "accepted": 505,
+    "rejected": 1895,
+    "acceptance_rate": 0.21,
+    "accounts_accepted": 391,
+    "contacts_per_accepted_account": 1.29,
+    "tiers": {
+      "tier_1": 166,
+      "tier_2": 314,
+      "tier_3": 25
+    },
+    "accepted_signal_mix": {
+      "leadership_change": 85,
+      "funding": 105,
+      "hiring_sales": 128,
+      "intent_surge": 49,
+      "expansion": 47,
+      "tech_change": 54,
+      "product_launch": 37
+    },
+    "campaign_routes": {
+      "signal_tier1_multichannel": 166,
+      "signal_tier2_email": 314,
+      "signal_tier3_nurture": 25
+    },
+    "rejections_by_gate_first_failure": {
+      "account_cap": 33,
+      "opt_out": 121,
+      "seniority": 194,
+      "cooldown": 266,
+      "verification": 282,
+      "icp_industry": 171,
+      "region": 36,
+      "suppression": 314,
+      "signal": 131,
+      "crm_status": 288,
+      "dedupe": 13,
+      "contactability": 27,
+      "icp_size": 19
+    },
+    "failures_by_gate_shadow": {
+      "account_cap": 33,
+      "opt_out": 150,
+      "seniority": 507,
+      "cooldown": 370,
+      "signal": 499,
+      "verification": 484,
+      "icp_industry": 348,
+      "region": 86,
+      "suppression": 314,
+      "crm_status": 336,
+      "dedupe": 13,
+      "contactability": 43,
+      "icp_size": 46
+    },
+    "data_quality": {
+      "missing_by_field": {
+        "email": 11,
+        "domain": 10,
+        "signal_detail": 11,
+        "signal_confidence": 10,
+        "secondary_signals": 1694,
+        "intent_score": 2058,
+        "last_sequenced_days_ago": 1327
+      },
+      "duplicate_emails": 137,
+      "duplicate_email_rows": 140,
+      "conflicting_duplicate_contacts": 37,
+      "confidence_defaulted_rows": 10,
+      "rows_with_multiple_failures": 941
+    }
+  },
+  "ceo_numbers": {
+    "sendable_contacts": 505,
+    "sendable_accounts": 391,
+    "rows_blocked": 1895,
+    "blocked_share": 0.79,
+    "modelled_exposure_avoided_usd_range": [
+      17339,
+      137992
+    ],
+    "modelled_exposure_avoided_base_usd": 51811,
+    "personalisation_hours_planned": 54.3,
+    "personalisation_hours_if_everything_deep": 101.0,
+    "days_to_clear_mailbox_queue": 2,
+    "signals_expiring_in_queue": 4
+  },
+  "exposure_by_gate": {
+    "suppression": {
+      "rows_blocked": 314,
+      "kind": "relationship and compliance risk",
+      "low": 7850,
+      "base": 23550,
+      "high": 62800
+    },
+    "crm_status": {
+      "rows_blocked": 288,
+      "kind": "relationship risk",
+      "low": 4320,
+      "base": 11520,
+      "high": 28800
+    },
+    "verification": {
+      "rows_blocked": 282,
+      "kind": "deliverability risk",
+      "low": 564,
+      "base": 2256,
+      "high": 7050
+    },
+    "cooldown": {
+      "rows_blocked": 266,
+      "kind": "reputation risk",
+      "low": 798,
+      "base": 2660,
+      "high": 7980
+    },
+    "seniority": {
+      "rows_blocked": 194,
+      "kind": "wasted capacity",
+      "low": 194,
+      "base": 776,
+      "high": 1940
+    },
+    "icp_industry": {
+      "rows_blocked": 171,
+      "kind": "wasted capacity",
+      "low": 171,
+      "base": 513,
+      "high": 1368
+    },
+    "signal": {
+      "rows_blocked": 131,
+      "kind": "wasted personalisation",
+      "low": 262,
+      "base": 917,
+      "high": 2358
+    },
+    "opt_out": {
+      "rows_blocked": 121,
+      "kind": "compliance risk",
+      "low": 3025,
+      "base": 9075,
+      "high": 24200
+    },
+    "region": {
+      "rows_blocked": 36,
+      "kind": "wasted capacity",
+      "low": 36,
+      "base": 108,
+      "high": 288
+    },
+    "account_cap": {
+      "rows_blocked": 33,
+      "kind": "account fatigue",
+      "low": 33,
+      "base": 165,
+      "high": 495
+    },
+    "contactability": {
+      "rows_blocked": 27,
+      "kind": "deliverability risk",
+      "low": 54,
+      "base": 162,
+      "high": 405
+    },
+    "icp_size": {
+      "rows_blocked": 19,
+      "kind": "wasted capacity",
+      "low": 19,
+      "base": 57,
+      "high": 152
+    },
+    "dedupe": {
+      "rows_blocked": 13,
+      "kind": "account fatigue",
+      "low": 13,
+      "base": 52,
+      "high": 156
+    }
+  },
+  "exposure_totals": {
+    "low": 17339,
+    "base": 51811,
+    "high": 137992
+  },
+  "personalisation_plan": {
+    "accepted": 505,
+    "planned_minutes": 3260.5,
+    "planned_hours": 54.3,
+    "planned_cost_usd": 2445,
+    "everything_deep_minutes": 6060,
+    "everything_deep_hours": 101.0,
+    "research_capacity_minutes_per_day": 240,
+    "tier1_rows": 166,
+    "tier1_within_one_day_capacity": 20,
+    "tier1_downgraded_when_capacity_runs_out": 146,
+    "tier1_days_at_capacity": 8.3,
+    "downgraded_examples": [
+      "xan1@forgepath26.invalid",
+      "lena0@summitshift102.invalid",
+      "ife1@cedarvault417.invalid",
+      "ruth1@vertexroute900.invalid",
+      "jide0@clearscale860.invalid"
+    ]
+  },
+  "mailbox_queue": {
+    "mailboxes": 12,
+    "sends_per_mailbox_per_day": 30,
+    "capacity_per_day": 360,
+    "days_to_clear": 2,
+    "signals_expiring_in_queue": 4,
+    "expiring_examples": [
+      {
+        "email": "owen0@swiftledger906.invalid",
+        "tier": "tier_2",
+        "signal_type": "hiring_sales",
+        "send_day": 2,
+        "send_date": "2026-12-18",
+        "signal_expiry_date": "2026-12-17",
+        "expires_in_queue": true
+      },
+      {
+        "email": "zed0@primebridge474.invalid",
+        "tier": "tier_2",
+        "signal_type": "expansion",
+        "send_day": 2,
+        "send_date": "2026-12-18",
+        "signal_expiry_date": "2026-12-17",
+        "expires_in_queue": true
+      },
+      {
+        "email": "zed0@vertexroute511.invalid",
+        "tier": "tier_3",
+        "signal_type": "intent_surge",
+        "send_day": 2,
+        "send_date": "2026-12-18",
+        "signal_expiry_date": "2026-12-17",
+        "expires_in_queue": true
+      },
+      {
+        "email": "lanre1@forgebase905.invalid",
+        "tier": "tier_3",
+        "signal_type": "product_launch",
+        "send_day": 2,
+        "send_date": "2026-12-18",
+        "signal_expiry_date": "2026-12-17",
+        "expires_in_queue": true
+      }
+    ]
+  },
+  "defect_recovery": {
+    "data_label": "synthetic_illustrative_not_client_results",
+    "note": "Recovery of defects injected by the same author who wrote the gate rules. This tests the code, not real-world accuracy.",
+    "per_defect_tag": {
+      "below_seniority_bar": {
+        "rows": 507,
+        "blocked": 507,
+        "blocked_rate": 1.0
+      },
+      "cooldown": {
+        "rows": 370,
+        "blocked": 370,
+        "blocked_rate": 1.0
+      },
+      "crm_blocked": {
+        "rows": 336,
+        "blocked": 336,
+        "blocked_rate": 1.0
+      },
+      "duplicate_email": {
+        "rows": 277,
+        "blocked": 251,
+        "blocked_rate": 0.906
+      },
+      "edge_bad_employee_count": {
+        "rows": 11,
+        "blocked": 11,
+        "blocked_rate": 1.0
+      },
+      "edge_domain_mismatch": {
+        "rows": 11,
+        "blocked": 11,
+        "blocked_rate": 1.0
+      },
+      "edge_future_signal": {
+        "rows": 11,
+        "blocked": 11,
+        "blocked_rate": 1.0
+      },
+      "edge_missing_detail": {
+        "rows": 11,
+        "blocked": 11,
+        "blocked_rate": 1.0
+      },
+      "edge_missing_domain": {
+        "rows": 10,
+        "blocked": 10,
+        "blocked_rate": 1.0
+      },
+      "edge_missing_email": {
+        "rows": 11,
+        "blocked": 11,
+        "blocked_rate": 1.0
+      },
+      "edge_role_inbox": {
+        "rows": 11,
+        "blocked": 11,
+        "blocked_rate": 1.0
+      },
+      "edge_unknown_signal": {
+        "rows": 10,
+        "blocked": 10,
+        "blocked_rate": 1.0
+      },
+      "low_confidence_signal": {
+        "rows": 71,
+        "blocked": 71,
+        "blocked_rate": 1.0
+      },
+      "off_icp_industry": {
+        "rows": 348,
+        "blocked": 348,
+        "blocked_rate": 1.0
+      },
+      "off_icp_size": {
+        "rows": 35,
+        "blocked": 35,
+        "blocked_rate": 1.0
+      },
+      "opt_out": {
+        "rows": 112,
+        "blocked": 112,
+        "blocked_rate": 1.0
+      },
+      "stale_signal": {
+        "rows": 304,
+        "blocked": 304,
+        "blocked_rate": 1.0
+      },
+      "suppressed": {
+        "rows": 314,
+        "blocked": 314,
+        "blocked_rate": 1.0
+      },
+      "unsupported_region": {
+        "rows": 86,
+        "blocked": 86,
+        "blocked_rate": 1.0
+      },
+      "unverified_email": {
+        "rows": 484,
+        "blocked": 484,
+        "blocked_rate": 1.0
+      },
+      "weak_intent": {
+        "rows": 125,
+        "blocked": 125,
+        "blocked_rate": 1.0
+      }
+    },
+    "clean_rows": 510,
+    "clean_rows_accepted": 479,
+    "clean_acceptance_rate": 0.939
+  }
+}

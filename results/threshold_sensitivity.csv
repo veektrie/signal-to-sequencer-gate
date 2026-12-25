@@ -1,0 +1,13 @@
+variant,accepted,rejected,tier_1,tier_2,tier_3,accounts,personalisation_hours,modelled_exposure_avoided_base_usd,sendable_vs_base,false_rejection_cost_base_usd,data_label
+base,505,1895,166,314,25,391,54.3,51811,0,0,synthetic_illustrative_not_client_results
+confidence_floor_0.40,515,1885,166,323,26,396,55.0,51736,10,0,synthetic_illustrative_not_client_results
+confidence_floor_0.60,470,1930,164,284,22,372,51.9,52064,-35,210,synthetic_illustrative_not_client_results
+confidence_floor_0.70,411,1989,153,239,19,331,46.7,52509,-94,564,synthetic_illustrative_not_client_results
+cooldown_30d,560,1840,191,342,27,423,61.2,50726,55,0,synthetic_illustrative_not_client_results
+cooldown_180d,401,1999,123,258,20,329,42.0,53741,-104,624,synthetic_illustrative_not_client_results
+account_cap_1,391,2009,147,220,24,391,44.3,52383,-114,684,synthetic_illustrative_not_client_results
+account_cap_3,531,1869,168,336,27,391,56.2,51680,26,0,synthetic_illustrative_not_client_results
+account_cap_5,537,1863,169,341,27,391,56.8,51650,32,0,synthetic_illustrative_not_client_results
+tier1_priority_65,505,1895,299,181,25,391,72.1,51811,0,0,synthetic_illustrative_not_client_results
+tier1_priority_85,505,1895,25,455,25,391,35.5,51811,0,0,synthetic_illustrative_not_client_results
+allow_catch_all,533,1867,178,328,27,411,57.7,51431,28,0,synthetic_illustrative_not_client_results

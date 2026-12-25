@@ -1,6 +1,6 @@
-Signal to sequencer gate v2, dummy data only. No real people, companies or sends.
+Signal to sequencer gate v3.0.0, synthetic data only. No real people, companies or sends.
 
-Run run-3b6694ac7ca7 on 2026-12-17  Rows in: 42  Accepted: 13  Rejected: 29
+Run run-43c012783eb9 on 2026-12-17  Rows in: 42  Accepted: 13  Rejected: 29
 Expired suppressions ignored: returnco.invalid
 
 Accepted, priority order (sequencer_ready.csv):
@@ -43,10 +43,7 @@ Rejected, every row with a reason (rejected.csv, full trace in audit_log.csv):
 - S34 FutureCo Demo: signal date in the future: 2026-12-25
 - S35 UnknownCo Demo: unknown signal type: website_visit
 - S36 NoDetail Demo: missing signal evidence detail, hook would be generic
-- S37 RumourCo Demo: signal confidence too low to personalise on: 0.35
-- S38 WeakIntent Demo: intent score 42 below surge threshold 70
-- S39 BadCount Demo: employee count missing or not a number, fail closed
-- S40 Competitor Demo: suppressed company: direct competitor
-- S42 OptedOut Demo: contact opted out
+- S37 RumourCo Demo: signal confidence too low to personalise on: 0.35 (floor 0.5)
+  ... and 4 more rejected rows in the CSV
 
-Summary: {"run_id": "run-3b6694ac7ca7", "run_date": "2026-12-17", "dummy_data_only": true, "rows_in": 42, "accepted": 13, "rejected": 29, "acceptance_rate": 0.31, "tiers": {"tier_1": 7, "tier_2": 5, "tier_3": 1}, "accepted_signal_mix": {"funding": 3, "leadership_change": 2, "intent_surge": 1, "hiring_sales": 1, "tech_change": 3, "expansion": 2, "product_launch": 1}, "campaign_routes": {"signal_tier1_multichannel": 7, "signal_tier2_email": 5, "signal_tier3_nurture": 1}, "rejections_by_gate": {"dedupe": 1, "icp_size": 3, "icp_industry": 1, "suppression": 3, "verification": 3, "contactability": 3, "signal": 7, "seniority": 2, "account_cap": 1, "crm_status": 2, "cooldown": 1, "region": 1, "opt_out": 1}}
+Summary: {"run_id": "run-43c012783eb9", "run_date": "2026-12-17", "gate_version": "3.0.0", "dummy_data_only": true, "data_label": "synthetic_illustrative_not_client_results", "config": {"run_date": "2026-12-17", "max_contacts_per_domain": 2, "cooldown_days": 90, "confidence_floor": 0.5, "intent_threshold": 70, "tier1_priority": 75.0, "tier1_signal_min": 18.0, "tier2_priority": 55.0, "tier2_signal_min": 8.0, "allow_catch_all": false}, "rows_in": 42, "accepted": 13, "rejected": 29, "acceptance_rate": 0.31, "accounts_accepted": 12, "contacts_per_accepted_account": 1.08, "tiers": {"tier_1": 7, "tier_2": 5, "tier_3": 1}, "accepted_signal_mix": {"funding": 3, "leadership_change": 2, "intent_surge": 1, "hiring_sales": 1, "tech_change": 3, "expansion": 2, "product_launch": 1}, "campaign_routes": {"signal_tier1_multichannel": 7, "signal_tier2_email": 5, "signal_tier3_nurture": 1}, "rejections_by_gate_first_failure": {"dedupe": 1, "icp_size": 3, "icp_industry": 1, "suppression": 3, "verification": 3, "contactability": 3, "signal": 7, "seniority": 2, "account_cap": 1, "crm_status": 2, "cooldown": 1, "region": 1, "opt_out": 1}, "failures_by_gate_shadow": {"dedupe": 1, "icp_size": 3, "icp_industry": 1, "suppression": 3, "verification": 3, "contactability": 3, "signal": 7, "seniority": 2, "account_cap": 1, "crm_status": 2, "cooldown": 1, "region": 1, "opt_out": 1}, "data_quality": {"missing_by_field": {"email": 1, "employee_count": 1, "signal_detail": 1, "secondary_signals": 39, "intent_score": 39, "last_sequenced_days_ago": 41}, "duplicate_emails": 1, "duplicate_email_rows": 1, "conflicting_duplicate_contacts": 0, "confidence_defaulted_rows": 0, "rows_with_multiple_failures": 0}}

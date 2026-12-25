@@ -1,11 +1,27 @@
 {
-  "run_id": "run-3b6694ac7ca7",
+  "run_id": "run-43c012783eb9",
   "run_date": "2026-12-17",
+  "gate_version": "3.0.0",
   "dummy_data_only": true,
+  "data_label": "synthetic_illustrative_not_client_results",
+  "config": {
+    "run_date": "2026-12-17",
+    "max_contacts_per_domain": 2,
+    "cooldown_days": 90,
+    "confidence_floor": 0.5,
+    "intent_threshold": 70,
+    "tier1_priority": 75.0,
+    "tier1_signal_min": 18.0,
+    "tier2_priority": 55.0,
+    "tier2_signal_min": 8.0,
+    "allow_catch_all": false
+  },
   "rows_in": 42,
   "accepted": 13,
   "rejected": 29,
   "acceptance_rate": 0.31,
+  "accounts_accepted": 12,
+  "contacts_per_accepted_account": 1.08,
   "tiers": {
     "tier_1": 7,
     "tier_2": 5,
@@ -25,7 +41,7 @@
     "signal_tier2_email": 5,
     "signal_tier3_nurture": 1
   },
-  "rejections_by_gate": {
+  "rejections_by_gate_first_failure": {
     "dedupe": 1,
     "icp_size": 3,
     "icp_industry": 1,
@@ -39,5 +55,35 @@
     "cooldown": 1,
     "region": 1,
     "opt_out": 1
+  },
+  "failures_by_gate_shadow": {
+    "dedupe": 1,
+    "icp_size": 3,
+    "icp_industry": 1,
+    "suppression": 3,
+    "verification": 3,
+    "contactability": 3,
+    "signal": 7,
+    "seniority": 2,
+    "account_cap": 1,
+    "crm_status": 2,
+    "cooldown": 1,
+    "region": 1,
+    "opt_out": 1
+  },
+  "data_quality": {
+    "missing_by_field": {
+      "email": 1,
+      "employee_count": 1,
+      "signal_detail": 1,
+      "secondary_signals": 39,
+      "intent_score": 39,
+      "last_sequenced_days_ago": 41
+    },
+    "duplicate_emails": 1,
+    "duplicate_email_rows": 1,
+    "conflicting_duplicate_contacts": 0,
+    "confidence_defaulted_rows": 0,
+    "rows_with_multiple_failures": 0
   }
 }

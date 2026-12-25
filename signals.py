@@ -143,12 +143,25 @@ def parse_secondary_signals(raw: str):
 SECONDARY_BONUS_CAP = 8.0
 
 
-def secondary_bonus(secondary, run_date: date):
-    """Capped corroboration bonus. Expired secondary signals add nothing."""
+def secondary_bonus(secondary, run_date: date, primary_type: str = "",
+                    confidence_floor: float = 0.5):
+    """Capped corroboration bonus. Expired secondary signals add nothing.
+    A copy of the primary signal is not corroboration, and a secondary
+    signal below the confidence floor is a rumour, not evidence. Each
+    canonical signal type corroborates at most once."""
     total = 0.0
     notes = []
+    seen = {canonical(primary_type)} if primary_type else set()
     for sig_type, sig_date, sig_conf in secondary:
         scored = score_signal(sig_type, sig_date, run_date, sig_conf)
+        if scored.signal_type in seen:
+            notes.append(f"{scored.signal_type} duplicates primary or another "
+                         f"secondary, no bonus")
+            continue
+        seen.add(scored.signal_type)
+        if sig_conf < confidence_floor:
+            notes.append(f"{scored.signal_type} below confidence floor, no bonus")
+            continue
         if scored.expired or scored.age_days < 0:
             notes.append(f"{scored.signal_type} expired, no bonus")
             continue

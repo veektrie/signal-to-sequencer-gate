@@ -1,30 +1,30 @@
-row_id,email,company,domain,reject_reason
-S01,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,"duplicate email, kept higher-priority row S06 (priority 88.2 over 79)"
-S03,priya@bigcorp.invalid,BigCorp Demo,bigcorp.invalid,"above ICP size ceiling: 5200 employees, enterprise motion"
-S04,tom@tinyco.invalid,TinyCo Demo,tinyco.invalid,below ICP size floor: 6 employees
-S05,ana@retailco.invalid,RetailCo Demo,retailco.invalid,outside ICP industry: Retail
-S07,leo@existingco.invalid,ExistingCo Demo,existingco.invalid,suppressed domain: existing customer
-S08,sara@optoutco.invalid,OptOutCo Demo,optoutco.invalid,suppressed email: contact opted out
-S09,ben@riskyco.invalid,RiskyCo Demo,riskyco.invalid,email not verified: status is risky
-S10,kim@guessco.invalid,GuessCo Demo,guessco.invalid,email not verified: status is unverified
-S11,,NoEmail Demo,noemail.invalid,missing email
-S12,nina@oldsignal.invalid,OldSignal Demo,oldsignal.invalid,"signal stale: hiring_sales is 80 days old, limit is 60"
-S13,alex@juniorco.invalid,JuniorCo Demo,juniorco.invalid,title below decision-maker bar: Sales Representative
-S23,zed@samplepay.invalid,SamplePay Demo,samplepay.invalid,account contact cap: 2 contacts already accepted for samplepay.invalid
-S25,bola@customerco.invalid,CustomerCo Demo,customerco.invalid,CRM status blocks cold outbound: customer
-S26,cory@pipelineco.invalid,PipelineCo Demo,pipelineco.invalid,CRM status blocks cold outbound: open_opportunity
-S27,dana@recentco.invalid,RecentCo Demo,recentco.invalid,"sequenced 21 days ago, cooldown is 90"
-S28,info@roleco.invalid,RoleCo Demo,roleco.invalid,"role-based inbox, not a person: info@roleco.invalid"
-S29,faye@otherdomain.invalid,MismatchCo Demo,mismatchco.invalid,email domain otherdomain.invalid does not match company domain mismatchco.invalid
-S30,gus@catchall.invalid,CatchAll Demo,catchall.invalid,email not verified: status is catch_all
-S31,hana@farco.invalid,FarCo Demo,farco.invalid,region not in supported motion: Oceania
-S32,ike@managerco.invalid,ManagerCo Demo,managerco.invalid,title below decision-maker bar: Sales Development Manager
-S33,jade@staleintent.invalid,StaleIntent Demo,staleintent.invalid,"signal stale: intent_surge is 46 days old, limit is 30"
-S34,kofi@futureco.invalid,FutureCo Demo,futureco.invalid,signal date in the future: 2026-12-25
-S35,lena@unknownco.invalid,UnknownCo Demo,unknownco.invalid,unknown signal type: website_visit
-S36,milo@nodetail.invalid,NoDetail Demo,nodetail.invalid,"missing signal evidence detail, hook would be generic"
-S37,nora@rumourco.invalid,RumourCo Demo,rumourco.invalid,signal confidence too low to personalise on: 0.35
-S38,owen@weakintent.invalid,WeakIntent Demo,weakintent.invalid,intent score 42 below surge threshold 70
-S39,pia@badcount.invalid,BadCount Demo,badcount.invalid,"employee count missing or not a number, fail closed"
-S40,quinn@competitor.invalid,Competitor Demo,competitor.invalid,suppressed company: direct competitor
-S42,sol@optedout.invalid,OptedOut Demo,optedout.invalid,contact opted out
+row_id,email,company,domain,reject_reason,all_failed_gates,data_label
+S01,maya@exampleco.invalid,ExampleCo Demo,exampleco.invalid,"duplicate email, kept higher-priority row S06 (priority 88.2 over 79)",dedupe,synthetic_illustrative_not_client_results
+S03,priya@bigcorp.invalid,BigCorp Demo,bigcorp.invalid,"above ICP size ceiling: 5200 employees, enterprise motion",icp_size,synthetic_illustrative_not_client_results
+S04,tom@tinyco.invalid,TinyCo Demo,tinyco.invalid,below ICP size floor: 6 employees,icp_size,synthetic_illustrative_not_client_results
+S05,ana@retailco.invalid,RetailCo Demo,retailco.invalid,outside ICP industry: Retail,icp_industry,synthetic_illustrative_not_client_results
+S07,leo@existingco.invalid,ExistingCo Demo,existingco.invalid,suppressed domain: existing customer,suppression,synthetic_illustrative_not_client_results
+S08,sara@optoutco.invalid,OptOutCo Demo,optoutco.invalid,suppressed email: contact opted out,suppression,synthetic_illustrative_not_client_results
+S09,ben@riskyco.invalid,RiskyCo Demo,riskyco.invalid,email not verified: status is risky,verification,synthetic_illustrative_not_client_results
+S10,kim@guessco.invalid,GuessCo Demo,guessco.invalid,email not verified: status is unverified,verification,synthetic_illustrative_not_client_results
+S11,,NoEmail Demo,noemail.invalid,missing email,contactability,synthetic_illustrative_not_client_results
+S12,nina@oldsignal.invalid,OldSignal Demo,oldsignal.invalid,"signal stale: hiring_sales is 80 days old, limit is 60",signal,synthetic_illustrative_not_client_results
+S13,alex@juniorco.invalid,JuniorCo Demo,juniorco.invalid,title below decision-maker bar: Sales Representative,seniority,synthetic_illustrative_not_client_results
+S23,zed@samplepay.invalid,SamplePay Demo,samplepay.invalid,account contact cap: 2 contacts already accepted for samplepay.invalid,account_cap,synthetic_illustrative_not_client_results
+S25,bola@customerco.invalid,CustomerCo Demo,customerco.invalid,CRM status blocks cold outbound: customer,crm_status,synthetic_illustrative_not_client_results
+S26,cory@pipelineco.invalid,PipelineCo Demo,pipelineco.invalid,CRM status blocks cold outbound: open_opportunity,crm_status,synthetic_illustrative_not_client_results
+S27,dana@recentco.invalid,RecentCo Demo,recentco.invalid,"sequenced 21 days ago, cooldown is 90",cooldown,synthetic_illustrative_not_client_results
+S28,info@roleco.invalid,RoleCo Demo,roleco.invalid,"role-based inbox, not a person: info@roleco.invalid",contactability,synthetic_illustrative_not_client_results
+S29,faye@otherdomain.invalid,MismatchCo Demo,mismatchco.invalid,email domain otherdomain.invalid does not match company domain mismatchco.invalid,contactability,synthetic_illustrative_not_client_results
+S30,gus@catchall.invalid,CatchAll Demo,catchall.invalid,email not verified: status is catch_all,verification,synthetic_illustrative_not_client_results
+S31,hana@farco.invalid,FarCo Demo,farco.invalid,region not in supported motion: Oceania,region,synthetic_illustrative_not_client_results
+S32,ike@managerco.invalid,ManagerCo Demo,managerco.invalid,title below decision-maker bar: Sales Development Manager,seniority,synthetic_illustrative_not_client_results
+S33,jade@staleintent.invalid,StaleIntent Demo,staleintent.invalid,"signal stale: intent_surge is 46 days old, limit is 30",signal,synthetic_illustrative_not_client_results
+S34,kofi@futureco.invalid,FutureCo Demo,futureco.invalid,signal date in the future: 2026-12-25,signal,synthetic_illustrative_not_client_results
+S35,lena@unknownco.invalid,UnknownCo Demo,unknownco.invalid,unknown signal type: website_visit,signal,synthetic_illustrative_not_client_results
+S36,milo@nodetail.invalid,NoDetail Demo,nodetail.invalid,"missing signal evidence detail, hook would be generic",signal,synthetic_illustrative_not_client_results
+S37,nora@rumourco.invalid,RumourCo Demo,rumourco.invalid,signal confidence too low to personalise on: 0.35 (floor 0.5),signal,synthetic_illustrative_not_client_results
+S38,owen@weakintent.invalid,WeakIntent Demo,weakintent.invalid,intent score 42 below surge threshold 70,signal,synthetic_illustrative_not_client_results
+S39,pia@badcount.invalid,BadCount Demo,badcount.invalid,"employee count missing or not a number, fail closed",icp_size,synthetic_illustrative_not_client_results
+S40,quinn@competitor.invalid,Competitor Demo,competitor.invalid,suppressed company: direct competitor,suppression,synthetic_illustrative_not_client_results
+S42,sol@optedout.invalid,OptedOut Demo,optedout.invalid,contact opted out,opt_out,synthetic_illustrative_not_client_results

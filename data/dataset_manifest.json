@@ -1,0 +1,71 @@
+{
+  "data_label": "synthetic_illustrative_not_client_results",
+  "seed": 20261217,
+  "run_date": "2026-12-17",
+  "signal_rows": 2400,
+  "accounts": 1141,
+  "suppression_rows": 210,
+  "distributions": {
+    "industry": {
+      "SaaS": 1034,
+      "Fintech": 690,
+      "Payments": 328,
+      "Retail": 137,
+      "Healthcare": 106,
+      "Logistics": 105
+    },
+    "region": {
+      "AMER": 1041,
+      "EMEA": 825,
+      "Oceania": 86,
+      "APAC": 320,
+      "LATAM": 128
+    },
+    "signal_type": {
+      "hiring_sales": 532,
+      "funding": 495,
+      "tech_change": 244,
+      "intent_surge": 340,
+      "expansion": 242,
+      "product_launch": 182,
+      "leadership_change": 355,
+      "website_visit": 10
+    },
+    "email_status": {
+      "verified": 1916,
+      "catch_all": 130,
+      "unverified": 174,
+      "risky": 180
+    },
+    "crm_status": {
+      "prospect": 2064,
+      "customer": 120,
+      "churned_recent": 108,
+      "open_opportunity": 108
+    }
+  },
+  "defect_tag_counts": {
+    "opt_out": 112,
+    "below_seniority_bar": 507,
+    "duplicate_email": 277,
+    "cooldown": 370,
+    "stale_signal": 304,
+    "unverified_email": 484,
+    "off_icp_industry": 348,
+    "unsupported_region": 86,
+    "weak_intent": 125,
+    "suppressed": 314,
+    "low_confidence_signal": 71,
+    "crm_blocked": 336,
+    "edge_domain_mismatch": 11,
+    "edge_role_inbox": 11,
+    "edge_missing_detail": 11,
+    "edge_bad_employee_count": 11,
+    "edge_missing_domain": 10,
+    "edge_unknown_signal": 10,
+    "off_icp_size": 35,
+    "edge_future_signal": 11,
+    "edge_missing_email": 11
+  },
+  "note": "Author-chosen plausible distributions, not sourced market data. Acceptance rates on this data are set by the generator's defect rates, not a benchmark."
+}
